@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Diet Plan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='plan.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <h1>Your Personalized Plan</h1>
+      <a href="{{ url_for('home') }}" class="back-btn">&larr; Back to Form</a>
+    </header>
+
+    <div class="summary-container">
+      <div class="stats-grid">
+        <div class="stat"><strong>Name:</strong> {{ summary.name }}</div>
+        <div class="stat"><strong>Goal:</strong> {{ summary.goal_type.title() }} Weight</div>
+        <div class="stat"><strong>Target Calories:</strong> ~{{ summary.daily_calories }} kcal/day</div>
+        <div class="stat"><strong>Avg. Cost:</strong> Rs{{ summary.avg_cost }}/day</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <section class="charts-section">
+      <div class="chart-card">
+        <h2>Calories per Day</h2>
+        <canvas id="caloriesChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Cost per Day (Rs)</h2>
+        <canvas id="costChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Daily Meal Plans -->
+    <section class="plans">
+      <div class="day-card"> <!-- Re-using day-card for styling the container -->
+        <table class="meal-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Breakfast</th>
+              <th>Lunch</th>
+              <th>Snack</th>
+              <th>Dinner</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for day in plans %}
+            <tr>
+              <td><strong>Day {{ day.day }}</strong></td>
+              <td>
+                <ul>
+                  {% for item in day['meals']['breakfast']['items'] %}
+                    <li>{{ item.name }} ({{ item.cal }} kcal)</li>
+                  {% else %}
+                    <li>-</li>
+                  {% endfor %}
+                </ul>
+              </td>
+              <td>
+                <ul>
+                  {% for item in day['meals']['lunch']['items'] %}
+                    <li>{{ item.name }} ({{ item.cal }} kcal)</li>
+                  {% else %}
+                    <li>-</li>
+                  {% endfor %}
+                </ul>
+              </td>
+              <td>
+                <ul>
+                  {% for item in day['meals']['snack']['items'] %}
+                    <li>{{ item.name }} ({{ item.cal }} kcal)</li>
+                  {% else %}
+                    <li>-</li>
+                  {% endfor %}
+                </ul>
+              </td>
+              <td>
+                <ul>
+                  {% for item in day['meals']['dinner']['items'] %}
+                    <li>{{ item.name }} ({{ item.cal }} kcal)</li>
+                  {% else %}
+                    <li>-</li>
+                  {% endfor %}
+                </ul>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const caloriesData = {{ calories_per_day | tojson }};
+      const costData = {{ cost_per_day | tojson }};
+      const labels = Array.from({ length: caloriesData.length }, (_, i) => `Day ${i + 1}`);
+
+      const chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { 
+            ticks: { 
+              color: '#9ca3af',
+              maxRotation: 90,
+              minRotation: 80 
+            }, 
+            grid: { color: 'rgba(156, 163, 175, 0.1)' } 
+          },
+          y: { ticks: { color: '#9ca3af' }, grid: { color: 'rgba(156, 163, 175, 0.1)' } }
+        }
+      };
+
+      // Calories Chart
+      new Chart(document.getElementById('caloriesChart'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Calories',
+            data: caloriesData,
+            borderColor: '#60a5fa',
+            backgroundColor: 'rgba(96, 165, 250, 0.1)',
+            fill: true,
+            tension: 0.3
+          }]
+        },
+        options: chartOptions
+      });
+
+      // Cost Chart
+      new Chart(document.getElementById('costChart'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Cost',
+            data: costData,
+            borderColor: '#34d399',
+            backgroundColor: 'rgba(52, 211, 153, 0.2)',
+            borderWidth: 1
+          }]
+        },
+        options: chartOptions
+      });
+    });
+  </script>
+
+</body>
+</html>

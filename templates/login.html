@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <div id="embed-warning" class="card" style="display:none; margin-bottom:12px;">
+            <p style="margin:0; font-size:13px; color:#9ca3af;">
+                This Space is running inside an embedded frame. Login may not work due to third-party cookie
+                restrictions. Open it in a new tab:
+                <a id="open-direct" href="#" target="_blank" rel="noopener" style="color:#e5e7eb;">Open direct</a>
+            </p>
+        </div>
+        <main class="card">
+            <h2>Login</h2>
+            <form method="post" action="/login" class="form-grid">
+                <div class="field full">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="field full">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="field full">
+                    <button type="submit" class="primary-btn full">Login</button>
+                </div>
+            </form>
+        </main>
+    </div>
+    <script>
+        (function () {
+            const isEmbedded = window.top !== window.self;
+            if (!isEmbedded) return;
+            const warning = document.getElementById('embed-warning');
+            const link = document.getElementById('open-direct');
+            if (warning && link) {
+                link.href = `${window.location.protocol}//${window.location.host}`;
+                warning.style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>

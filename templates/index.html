@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NutriLog - Smart Diet Planner</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+  <div class="app-bg"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="logo-circle">N</div>
+      <div class="brand">
+        <h1>NutriLog</h1>
+        <p>Smart Diet Planner</p>
+      </div>
+      <div class="logout-container">
+        <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+      </div>
+    </header>
+
+    <main class="card">
+      <h2>Let's Plan Your Diet!</h2>
+
+      <form action="{{ url_for('plan') }}" method="POST" class="form-grid">
+        <div class="field full">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Mohit" required>
+        </div>
+
+        <div class="field">
+          <label>Diet Type</label>
+          <div class="pill-group">
+            <label class="pill">
+              <input type="radio" name="diet_type" value="veg" checked>
+              <span>Veg</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="diet_type" value="nonveg">
+              <span>Non-Veg</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="pill-group">
+            <label class="pill">
+              <input type="radio" name="gender" value="male" checked>
+              <span>Male</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="gender" value="female">
+              <span>Female</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="10" max="90" value="22" required>
+        </div>
+
+        <div class="field">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" name="weight" step="0.1" value="70" required>
+        </div>
+
+        <div class="field">
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" name="height" step="0.1" value="170" required>
+        </div>
+
+        <div class="field">
+          <label for="goal_weight">Goal Weight (kg)</label>
+          <input type="number" id="goal_weight" name="goal_weight" step="0.1" value="65" required>
+        </div>
+
+        <div class="field">
+          <label for="pace">Goal Pace (kg/week)</label>
+          <input type="number" id="pace" name="pace" step="0.1" value="0.5" min="0.1" max="1.5" required>
+        </div>
+
+        <div class="field">
+          <label for="activity">Activity Level</label>
+          <select id="activity" name="activity" required>
+            <option value="sedentary">Sedentary</option>
+            <option value="light" selected>Light</option>
+            <option value="moderate">Moderate</option>
+            <option value="active">Active</option>
+            <option value="athlete">Athlete</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="goal_type">Goal Type</label>
+          <select id="goal_type" name="goal_type" required>
+            <option value="lose" selected>Lose Weight</option>
+            <option value="maintain">Maintain</option>
+            <option value="gain">Gain Weight</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="days">Days (7-30)</label>
+          <input type="number" id="days" name="days" min="7" max="30" value="14" required>
+        </div>
+
+        <div class="field">
+          <label for="budget">Budget Per Day (Rs)</label>
+          <input type="number" id="budget" name="budget" min="100" max="1000" value="300" required>
+        </div>
+
+        <button type="submit" class="primary-btn full">
+          Generate Diet Plan
+        </button>
+      </form>
+
+      <p class="note">Your personalised plan will be generated with 1000+ food combinations and visual charts.</p>
+    </main>
+  </div>
+</body>
+</html>

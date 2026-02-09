@@ -1,0 +1,243 @@
+/* ----------- FUTURISTIC VARIABLES ----------- */
+:root {
+  --bg: #01040e;
+  --bg-soft: rgba(5, 10, 20, 0.75);
+  --card: rgba(10, 15, 30, 0.85);
+  --accent: #7f5af0;
+  --accent-strong: #09fbd3;
+  --text: #f5f5f5;
+  --muted: #9a9a9a;
+  --radius-xl: 26px;
+  --radius-lg: 18px;
+  --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.9);
+  --border-glow: 1px solid rgba(9, 251, 211, 0.5);
+}
+
+/* ----------- GLOBAL ---------- */
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1e1e2f 0, #01040e 60%);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+}
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(127, 90, 240, 0.3), transparent),
+    radial-gradient(circle at 20% 80%, rgba(9, 251, 211, 0.25), transparent);
+  backdrop-filter: blur(80px);
+  z-index: -2;
+}
+
+/* ----------- SHELL ---------- */
+.app-shell {
+  max-width: 960px;
+  margin: auto;
+  padding: 20px;
+  animation: slideUp 0.6s ease-in-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(25px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ----------- HEADER ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo-circle.small {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 0 15px rgba(127, 90, 240, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.back-btn {
+  color: white;
+  padding: 7px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: var(--border-glow);
+  transition: 0.3s ease;
+}
+.back-btn:hover {
+  background: var(--bg-soft);
+  box-shadow: 0 0 12px var(--accent-strong);
+}
+
+/* ----------- SUMMARY ---------- */
+.summary-container {
+  background: rgba(10, 15, 30, 0.6);  /* Semi-transparent dark background */
+  backdrop-filter: blur(10px);        /* Frosted glass effect */
+  border: 1px solid rgba(9, 251, 211, 0.5); /* Using the color from --border-glow */
+  border-radius: var(--radius-xl);    /* Large rounded corners */
+  box-shadow: var(--shadow-lg);       /* Heavy shadow for depth */
+  text-align: center;                 /* Center-align text */
+  padding: 20px;                      /* Moderate padding */
+  margin-bottom: 20px;                /* Space below the container */
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; /* Added transition */
+}
+
+.summary-container:hover {
+  transform: scale(1.02);
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 25px var(--accent-strong);
+}
+
+.summary-card {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 100px;
+  border: var(--border-glow);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  font-size: 14px;
+}
+
+/* ----------- STATS ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: rgba(15, 23, 42, 0.86);
+  border-radius: 18px;
+  padding: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  transition: 0.3s ease;
+}
+.stat-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ----------- CHARTS ---------- */
+.charts-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.chart-card {
+  position: relative;
+  height: 300px !important;       /* FIXED HEIGHT */
+  max-height: 300px !important;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; /* Added transition */
+}
+
+.chart-card:hover {
+  transform: scale(1.02);
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 25px var(--accent-strong);
+}
+
+.chart-card canvas {
+  height: 100% !important;        /* FILL THE CARD */
+  width: 100% !important;
+  display: block;                 /* prevent extra space bug */
+}
+
+.chart-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(9, 251, 211, 0.5); /* Using the color from --border-glow */
+  backdrop-filter: blur(10px);
+}
+  
+
+.chart-card h2 {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ----------- DAY PLAN ---------- */
+.plans {
+  margin-top: 20px;
+}
+
+.day-card {
+  background: var(--card);
+  border: 1px solid rgba(9, 251, 211, 0.5); /* Using the color from --border-glow */
+  border-radius: 22px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; /* Added transition */
+}
+
+.day-card:hover {
+  transform: scale(1.02);
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 25px var(--accent-strong);
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  background: linear-gradient(90deg, rgba(127, 90, 240, 0.5), rgba(9, 251, 211, 0.3));
+}
+
+.meal-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meal-table th {
+  font-size: 11px;
+  padding: 8px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meal-table td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+
+.meal-table ul {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.meal-table li {
+  padding: 3px 0;
+}
+
+.meal-table tr:hover {
+  background: rgba(9, 251, 211, 0.05);
+  transition: 0.2s ease;
+}
+
+/* ----------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .charts-section {
+    grid-template-columns: 1fr;
+  }
+}
